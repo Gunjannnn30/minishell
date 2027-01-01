@@ -1,0 +1,124 @@
+{
+  "description": "Shared lexer, expansion, and command-behavior fixtures verified by both C++ GoogleTest and Web Vitest.",
+  "lexer_cases": [
+    {
+      "name": "simple_command",
+      "input": "echo hello world",
+      "ok": true,
+      "tokens": ["echo", "hello", "world"]
+    },
+    {
+      "name": "double_quotes_preserve_spaces",
+      "input": "echo \"Hello   MiniShell\"",
+      "ok": true,
+      "tokens": ["echo", "Hello   MiniShell"]
+    },
+    {
+      "name": "single_quotes_literal",
+      "input": "echo '$HOME \"quoted\"'",
+      "ok": true,
+      "tokens": ["echo", "$HOME \"quoted\""]
+    },
+    {
+      "name": "escaped_space_and_quote",
+      "input": "echo hello\\ world \\\"ok\\\"",
+      "ok": true,
+      "tokens": ["echo", "hello world", "\"ok\""]
+    },
+    {
+      "name": "pipeline_operators",
+      "input": "cat notes.txt | sort | uniq",
+      "ok": true,
+      "tokens": ["cat", "notes.txt", "|", "sort", "|", "uniq"]
+    },
+    {
+      "name": "redirection_operators",
+      "input": "echo hello > out.txt",
+      "ok": true,
+      "tokens": ["echo", "hello", ">", "out.txt"]
+    },
+    {
+      "name": "stderr_redirection_operator",
+      "input": "ls missing 2> errors.txt",
+      "ok": true,
+      "tokens": ["ls", "missing", "2>", "errors.txt"]
+    },
+    {
+      "name": "unterminated_single_quote",
+      "input": "echo 'unterminated",
+      "ok": false,
+      "error_contains": "quote"
+    },
+    {
+      "name": "unterminated_double_quote",
+      "input": "echo \"unterminated",
+      "ok": false,
+      "error_contains": "quote"
+    },
+    {
+      "name": "trailing_backslash",
+      "input": "echo hello\\",
+      "ok": false,
+      "error_contains": "escape"
+    }
+  ],
+  "expansion_cases": [
+    {
+      "name": "export_and_expand_unquoted",
+      "env": { "PROJECT_NAME": "MiniShell" },
+      "last_status": 0,
+      "input": "echo $PROJECT_NAME",
+      "expected_stdout": "MiniShell\n"
+    },
+    {
+      "name": "expand_inside_double_quotes",
+      "env": { "NAME": "Gunjan" },
+      "last_status": 0,
+      "input": "echo \"Hello, $NAME!\"",
+      "expected_stdout": "Hello, Gunjan!\n"
+    },
+    {
+      "name": "no_expand_inside_single_quotes",
+      "env": { "NAME": "Gunjan" },
+      "last_status": 0,
+      "input": "echo '$NAME'",
+      "expected_stdout": "$NAME\n"
+    },
+    {
+      "name": "braced_expansion_with_suffix",
+      "env": { "PREFIX": "mini" },
+      "last_status": 0,
+      "input": "echo ${PREFIX}shell",
+      "expected_stdout": "minishell\n"
+    },
+    {
+      "name": "last_exit_status",
+      "env": {},
+      "last_status": 42,
+      "input": "echo $?",
+      "expected_stdout": "42\n"
+    },
+    {
+      "name": "escaped_dollar",
+      "env": { "NAME": "Gunjan" },
+      "last_status": 0,
+      "input": "echo \\$NAME",
+      "expected_stdout": "$NAME\n"
+    },
+    {
+      "name": "undefined_var_empty",
+      "env": {},
+      "last_status": 0,
+      "input": "echo \"[$NO_SUCH_VAR]\"",
+      "expected_stdout": "[]\n"
+    }
+  ],
+  "syntax_error_cases": [
+    { "name": "leading_pipe", "input": "| ls" },
+    { "name": "trailing_pipe", "input": "ls |" },
+    { "name": "double_pipe", "input": "ls | | cat" },
+    { "name": "missing_redirect_target", "input": "echo hi >" },
+    { "name": "missing_stdin_target", "input": "sort <" },
+    { "name": "missing_stderr_target", "input": "ls 2>" }
+  ]
+}

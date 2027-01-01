@@ -1,0 +1,43 @@
+# Build artifacts
+build/
+build-*/
+cmake-build-*/
+out/
+*.o
+*.a
+*.so
+*.exe
+compile_commands.json
+
+# Node / Web
+web/node_modules/
+web/dist/
+web/coverage/
+web/playwright-report/
+web/test-results/
+node_modules/
+dist/
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# History & local runtime artifacts
+.minishell_history
+*.tmp
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# Vercel
+.vercel/
+web/.vercel/
