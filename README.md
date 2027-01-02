@@ -5,7 +5,7 @@ A C++17 Unix-style command-line shell with real POSIX process execution, multi-s
 ## Links
 
 - **Repository**: https://github.com/Gunjannnn30/minishell
-- **Live Playground**: *(deployed via Vercel — updated upon verification)*
+- **Live Playground**: https://minishell-playground.vercel.app
 - **Releases**: https://github.com/Gunjannnn30/minishell/releases
 
 ## Screenshots
