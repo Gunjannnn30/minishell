@@ -9,6 +9,7 @@
 
 #include <cctype>
 #include <cerrno>
+#include <cstring>
 #include <iostream>
 #include <sstream>
 #include <string>
@@ -294,8 +295,8 @@ bool Shell::read_line_interactive(const std::string& prompt, std::string& out_li
                     redraw_line(prompt, buffer, cursor);
                 } else if (seq[1] == '3') { // Delete: ESC [ 3 ~
                     char tilde = 0;
-                    (void)::read(terminal_fd_, &tilde, 1);
-                    if (cursor < buffer.size()) {
+                    if (::read(terminal_fd_, &tilde, 1) == 1 && tilde == '~' &&
+                        cursor < buffer.size()) {
                         buffer.erase(cursor, 1);
                         redraw_line(prompt, buffer, cursor);
                     }
